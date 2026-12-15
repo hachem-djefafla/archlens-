@@ -2,10 +2,14 @@
 /// for Flutter apps.
 library;
 
-export 'src/cli/command_runner.dart' show ArchlensCommandRunner, ExitCodes;
+export 'src/cli/command_runner.dart' show ArchlensCommandRunner;
+export 'src/cli/exit_codes.dart';
 export 'src/errors.dart';
 export 'src/git/diff.dart';
 export 'src/git/git_client.dart';
+export 'src/impact/fallback_policy.dart';
+export 'src/impact/impact_analyzer.dart';
+export 'src/impact/impact_result.dart';
 export 'src/model/edge.dart';
 export 'src/model/graph.dart';
 export 'src/model/node.dart';

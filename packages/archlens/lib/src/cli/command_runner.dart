@@ -1,32 +1,41 @@
+import 'dart:io';
+
 import 'package:args/command_runner.dart';
 
 import '../version.dart';
+import 'exit_codes.dart';
+import 'impact_command.dart';
 
-/// Process exit codes used by every archlens command.
-abstract final class ExitCodes {
-  static const ok = 0;
-  static const usage = 2;
-  static const git = 3;
-}
-
-/// Top-level `archlens` CLI. Output goes through [stdoutWriter] so the runner
-/// can be tested without touching the real stdout.
+/// Top-level `archlens` CLI. Output and environment are injectable so the
+/// runner can be tested without touching the real process.
 class ArchlensCommandRunner extends CommandRunner<int> {
-  ArchlensCommandRunner({void Function(String line)? stdoutWriter})
-    : _out = stdoutWriter ?? print,
-      super(
-        'archlens',
-        'Architectural graph, change-impact analysis and test selection '
-            'for Flutter apps.',
-      ) {
+  ArchlensCommandRunner({
+    void Function(String line)? stdoutWriter,
+    void Function(String line)? stderrWriter,
+    Map<String, String>? environment,
+  }) : _out = stdoutWriter ?? stdout.writeln,
+       _err = stderrWriter ?? stderr.writeln,
+       super(
+         'archlens',
+         'Architectural graph, change-impact analysis and test selection '
+             'for Flutter apps.',
+       ) {
     argParser.addFlag(
       'version',
       negatable: false,
       help: 'Print the archlens version.',
     );
+    addCommand(
+      ImpactCommand(
+        out: _out,
+        err: _err,
+        environment: environment ?? Platform.environment,
+      ),
+    );
   }
 
   final void Function(String line) _out;
+  final void Function(String line) _err;
 
   @override
   void printUsage() => _out(usage);
@@ -41,7 +50,7 @@ class ArchlensCommandRunner extends CommandRunner<int> {
       }
       return await runCommand(results) ?? ExitCodes.ok;
     } on UsageException catch (e) {
-      _out('${e.message}\n\n${e.usage}');
+      _err('${e.message}\n\n${e.usage}');
       return ExitCodes.usage;
     }
   }
