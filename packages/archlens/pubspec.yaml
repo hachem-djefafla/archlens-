@@ -8,7 +8,9 @@ environment:
 executables:
   archlens: archlens
 dependencies:
+  analyzer: ^14.7.0
   args: ^2.7.0
+  crypto: ^3.0.8
   path: ^1.9.1
   yaml: ^3.1.4
 dev_dependencies:
