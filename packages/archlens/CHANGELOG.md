@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Show the full documentation on pub.dev (the package README was a short
+  pointer to the repository README).
+
 ## 0.1.0
 
 First release: change-impact analysis and test selection (V1).

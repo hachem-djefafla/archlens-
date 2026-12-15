@@ -121,10 +121,10 @@ wrong. Delete the folder or pass `--no-cache` to bypass it.
 
 Ready-to-copy pipelines:
 
-- GitHub Actions: [`packages/archlens/example/ci/github_actions.yml`](packages/archlens/example/ci/github_actions.yml).
+- GitHub Actions: [`packages/archlens/example/ci/github_actions.yml`](https://github.com/hachem-djefafla/archlens-/blob/main/packages/archlens/example/ci/github_actions.yml).
   Selects tests on pull requests, posts a sticky summary comment, and runs
   everything on `main`.
-- GitLab CI: [`packages/archlens/example/ci/gitlab-ci.yml`](packages/archlens/example/ci/gitlab-ci.yml).
+- GitLab CI: [`packages/archlens/example/ci/gitlab-ci.yml`](https://github.com/hachem-djefafla/archlens-/blob/main/packages/archlens/example/ci/gitlab-ci.yml).
   Uses `CI_MERGE_REQUEST_DIFF_BASE_SHA` as the base and keeps the summary as an artifact.
 
 Both need the full git history (`fetch-depth: 0` / `GIT_DEPTH: 0`) so archlens
