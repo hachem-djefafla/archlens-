@@ -1,0 +1,38 @@
+# GitLab CI: run only the tests a merge request affects.
+#
+# Copy into your Flutter app's .gitlab-ci.yml (archlens must be a
+# dev_dependency). In merge request pipelines archlens selects the affected
+# tests; on the default branch the whole suite runs. The Markdown summary is
+# kept as a job artifact (posting it as an MR note needs an API token).
+flutter-test:
+  image: ghcr.io/cirruslabs/flutter:stable
+  variables:
+    GIT_DEPTH: 0 # archlens needs the merge base with the target branch
+  cache:
+    key: archlens-$CI_COMMIT_REF_SLUG
+    paths:
+      - .archlens/
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - flutter pub get
+    - |
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
+        dart run archlens:impact --base "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --format paths --output impacted.txt
+        dart run archlens:impact --base "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --format md --output impact.md
+      else
+        echo ALL > impacted.txt
+      fi
+    - |
+      if grep -qx ALL impacted.txt; then
+        flutter test
+      elif [ -s impacted.txt ]; then
+        xargs -n 200 flutter test < impacted.txt
+      else
+        echo "archlens: no tests are affected by this change."
+      fi
+  artifacts:
+    when: always
+    paths:
+      - impact.md

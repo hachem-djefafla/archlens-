@@ -1,0 +1,66 @@
+# GitHub Actions: run only the tests a pull request affects.
+#
+# Copy to .github/workflows/tests.yml in your Flutter app (archlens must be a
+# dev_dependency). On pull requests archlens selects the affected tests and
+# posts a summary comment; on pushes to main the whole suite runs.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write # for the summary comment
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # archlens needs the merge base with the target branch
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Optional: keep parse results between runs. Only changed files are
+      # re-parsed; a stale cache can make archlens slower, never wrong.
+      - uses: actions/cache@v4
+        with:
+          path: .archlens
+          key: archlens-${{ runner.os }}-${{ github.sha }}
+          restore-keys: archlens-${{ runner.os }}-
+
+      - name: Select affected tests
+        if: github.event_name == 'pull_request'
+        run: |
+          dart run archlens:impact --base origin/${{ github.base_ref }} --format paths --output impacted.txt
+          dart run archlens:impact --base origin/${{ github.base_ref }} --format md --output impact.md
+
+      # Comments from pull requests opened from forks fail with the default
+      # token; continue-on-error keeps the test run going in that case.
+      - name: Post summary comment
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: archlens
+          path: impact.md
+
+      - name: Run tests
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ] || grep -qx ALL impacted.txt; then
+            flutter test
+          elif [ -s impacted.txt ]; then
+            # Batches keep the command line short on large selections.
+            xargs -n 200 flutter test < impacted.txt
+          else
+            echo "archlens: no tests are affected by this change."
+          fi
