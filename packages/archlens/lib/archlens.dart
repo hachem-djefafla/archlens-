@@ -3,8 +3,10 @@
 library;
 
 export 'src/cli/command_runner.dart' show ArchlensCommandRunner, ExitCodes;
+export 'src/errors.dart';
 export 'src/model/edge.dart';
 export 'src/model/graph.dart';
 export 'src/model/node.dart';
 export 'src/model/node_kind.dart' show EdgeKind, NodeKind;
+export 'src/parse/uri_resolver.dart';
 export 'src/version.dart' show packageVersion;
