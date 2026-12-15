@@ -10,6 +10,7 @@ import '../model/node.dart';
 import '../model/node_kind.dart';
 import 'directive_extractor.dart';
 import 'node_classifier.dart';
+import 'test_linker.dart';
 import 'uri_resolver.dart';
 
 /// Result of scanning a project.
@@ -88,7 +89,7 @@ class ProjectScanner {
       for (final id in externals)
         Node(id: id, path: id, kind: NodeKind.external),
     ]);
-    return ScanResult(Graph(nodes: nodes, edges: edges), errors);
+    return ScanResult(linkTests(Graph(nodes: nodes, edges: edges)), errors);
   }
 
   Iterable<File> _dartFiles() sync* {

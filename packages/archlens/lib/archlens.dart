@@ -11,5 +11,6 @@ export 'src/model/node_kind.dart' show EdgeKind, NodeKind;
 export 'src/parse/directive_extractor.dart';
 export 'src/parse/node_classifier.dart';
 export 'src/parse/project_scanner.dart';
+export 'src/parse/test_linker.dart';
 export 'src/parse/uri_resolver.dart';
 export 'src/version.dart' show packageVersion;
