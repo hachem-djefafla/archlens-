@@ -2,6 +2,7 @@
 /// for Flutter apps.
 library;
 
+export 'src/cache/graph_cache.dart';
 export 'src/cli/command_runner.dart' show ArchlensCommandRunner;
 export 'src/cli/exit_codes.dart';
 export 'src/errors.dart';
@@ -15,6 +16,7 @@ export 'src/model/graph.dart';
 export 'src/model/node.dart';
 export 'src/model/node_kind.dart' show EdgeKind, NodeKind;
 export 'src/parse/directive_extractor.dart';
+export 'src/parse/file_facts.dart';
 export 'src/parse/node_classifier.dart';
 export 'src/parse/project_scanner.dart';
 export 'src/parse/test_linker.dart';

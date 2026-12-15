@@ -102,6 +102,56 @@ void main() {
     expect(json['mergeBase'], await repo.git(['rev-parse', 'main']));
   });
 
+  group('cache', () {
+    setUp(() async {
+      repo.write('lib/features/feed/feed_service.dart', 'class FeedService {}');
+      await repo.commitAll('change feed');
+    });
+
+    File cacheFile() => File(p.join(repo.path, '.archlens', 'graph.json'));
+
+    test('the first run writes the cache and later runs reuse it', () async {
+      await run(['--base', 'main']);
+      expect(cacheFile().existsSync(), isTrue);
+      expect(err.join('\n'), contains('parsed 21 of 21 files'));
+
+      err.clear();
+      out.clear();
+      await run(['--base', 'main']);
+
+      expect(err.join('\n'), contains('parsed 0 of 21 files'));
+      expect(out, feedImpact);
+    });
+
+    test('the cache never shows up as a changed file', () async {
+      await run(['--base', 'main']);
+      out.clear();
+
+      await run(['--base', 'main', '--format', 'json']);
+
+      final json = jsonDecode(out.join('\n')) as Map<String, Object?>;
+      expect(json['changes'], [
+        {'path': 'lib/features/feed/feed_service.dart', 'type': 'modified'},
+      ]);
+    });
+
+    test('--no-cache neither reads nor writes the cache', () async {
+      await run(['--base', 'main', '--no-cache']);
+
+      expect(cacheFile().existsSync(), isFalse);
+    });
+
+    test('a corrupt cache warns and still succeeds', () async {
+      cacheFile()
+        ..createSync(recursive: true)
+        ..writeAsStringSync('garbage');
+
+      expect(await run(['--base', 'main']), ExitCodes.ok);
+      expect(err.join('\n'), contains('warning'));
+      expect(out, feedImpact);
+    });
+  });
+
   test('--all-threshold is applied', () async {
     repo.write('lib/features/feed/feed_service.dart', 'class FeedService {}');
     await repo.commitAll('change feed');

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 
+import '../cache/graph_cache.dart';
 import '../errors.dart';
 import '../git/diff.dart' show GitException;
 import '../git/git_client.dart';
@@ -59,6 +60,13 @@ class ImpactCommand extends Command<int> {
         'root',
         defaultsTo: '.',
         help: 'Project folder (the one containing pubspec.yaml).',
+      )
+      ..addFlag(
+        'cache',
+        defaultsTo: true,
+        help:
+            'Reuse parse results from .archlens/graph.json for unchanged '
+            'files, and update it afterwards.',
       );
   }
 
@@ -91,7 +99,7 @@ class ImpactCommand extends Command<int> {
             base: args.option('base')!,
             includeUncommitted: includeUncommitted,
           );
-      final scan = ProjectScanner(resolver).scan();
+      final scan = _scan(resolver, useCache: args.flag('cache'));
       final result = ImpactAnalyzer(
         resolver: resolver,
         policy: FallbackPolicy(allThreshold: threshold),
@@ -117,6 +125,22 @@ class ImpactCommand extends Command<int> {
   bool get _isCi {
     final ci = environment['CI'];
     return ci != null && ci.isNotEmpty && ci.toLowerCase() != 'false';
+  }
+
+  ScanResult _scan(UriResolver resolver, {required bool useCache}) {
+    final cache = useCache ? GraphCache.forProject(resolver) : null;
+    final loaded = cache?.load();
+    if (loaded?.warning case final w?) err('archlens: warning: $w');
+
+    final scan = ProjectScanner(resolver)
+        .scan(previous: loaded?.facts ?? const {});
+    err(
+      'archlens: parsed ${scan.parsedFiles} of ${scan.facts.length} files'
+      '${useCache ? ' (rest from cache)' : ''}',
+    );
+
+    if (cache?.save(scan.facts) case final w?) err('archlens: warning: $w');
+    return scan;
   }
 
   void _summarize(ImpactResult r) {
