@@ -16,23 +16,17 @@ test/features/auth/auth_repository_test.dart
 ...
 ```
 
-> **Status:** V1 (change impact and test selection) is complete. archlens is
-> not on pub.dev yet; install it from git as shown below.
+> **Status:** V1 (change impact and test selection) is complete.
 
 ## Install
 
 Add archlens as a dev dependency of your Flutter app:
 
-```yaml
-dev_dependencies:
-  archlens:
-    git:
-      url: https://github.com/hachem-djefafla/archlens-.git
-      path: packages/archlens
+```sh
+flutter pub add --dev archlens
 ```
 
-Then run `flutter pub get`. archlens needs Dart 3.13 or later and `git` on the
-`PATH`.
+archlens needs Dart 3.13 or later and `git` on the `PATH`.
 
 ## Quick start
 

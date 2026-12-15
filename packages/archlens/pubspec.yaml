@@ -1,7 +1,16 @@
 name: archlens
-description: Architectural graph, change-impact analysis and test selection for Flutter apps.
+description: >-
+  Change-impact analysis and test selection for Flutter apps: finds the tests
+  a branch affects from the import graph and summarises the change for PRs.
 version: 0.1.0
-publish_to: none
+repository: https://github.com/hachem-djefafla/archlens-
+issue_tracker: https://github.com/hachem-djefafla/archlens-/issues
+topics:
+  - testing
+  - ci
+  - flutter
+  - architecture
+  - static-analysis
 resolution: workspace
 environment:
   sdk: ^3.13.0
