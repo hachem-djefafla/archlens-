@@ -70,6 +70,7 @@ class ImpactAnalyzer {
         policy.checkThreshold(selected: tests.length, total: totalTests);
 
     return ImpactResult(
+      mergeBase: changeSet.mergeBase,
       changes: changeSet.changes,
       changedNodes: seeds.toList()..sort(),
       affectedNodes: [for (final n in affectedNodes) n.id],

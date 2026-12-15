@@ -4,6 +4,7 @@ import 'fallback_policy.dart';
 /// What a change set affects and which tests to run.
 class ImpactResult {
   const ImpactResult({
+    required this.mergeBase,
     required this.changes,
     required this.changedNodes,
     required this.affectedNodes,
@@ -12,6 +13,9 @@ class ImpactResult {
     required this.totalTests,
     this.fallback,
   });
+
+  /// Commit the change set was computed from.
+  final String mergeBase;
 
   /// Every changed file in the project, Dart or not.
   final List<FileChange> changes;

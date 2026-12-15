@@ -10,6 +10,9 @@ import '../impact/impact_analyzer.dart';
 import '../impact/impact_result.dart';
 import '../parse/project_scanner.dart';
 import '../parse/uri_resolver.dart';
+import '../report/json_reporter.dart';
+import '../report/markdown_reporter.dart';
+import '../report/paths_reporter.dart';
 import 'exit_codes.dart';
 
 /// `archlens impact`: which tests does this branch affect?
@@ -27,11 +30,13 @@ class ImpactCommand extends Command<int> {
       )
       ..addOption(
         'format',
-        allowed: ['paths'],
+        allowed: ['paths', 'md', 'json'],
         defaultsTo: 'paths',
         allowedHelp: {
           'paths':
               'Test files to run, one per line, or ALL for the full suite.',
+          'md': 'Markdown summary for a pull request comment.',
+          'json': 'Full machine-readable report.',
         },
       )
       ..addOption(
@@ -93,9 +98,12 @@ class ImpactCommand extends Command<int> {
       ).analyze(scan, changes);
 
       _summarize(result);
-      _write(args.option('output'), [
-        if (result.runAll) 'ALL' else ...result.selectedTests,
-      ]);
+      final base = args.option('base')!;
+      _write(args.option('output'), switch (args.option('format')) {
+        'md' => renderMarkdown(result, scan.graph, base: base),
+        'json' => renderJson(result, scan.graph, base: base),
+        _ => renderPaths(result),
+      });
       return ExitCodes.ok;
     } on ProjectConfigException catch (e) {
       err('archlens: ${e.message}');
@@ -123,13 +131,15 @@ class ImpactCommand extends Command<int> {
     }
   }
 
-  void _write(String? outputPath, List<String> lines) {
+  /// Writes [content] (no trailing newline) to [outputPath] or stdout.
+  /// Empty content prints nothing and writes an empty file.
+  void _write(String? outputPath, String content) {
     if (outputPath == null) {
-      lines.forEach(out);
+      if (content.isNotEmpty) content.split('\n').forEach(out);
       return;
     }
     File(outputPath)
       ..parent.createSync(recursive: true)
-      ..writeAsStringSync(lines.isEmpty ? '' : '${lines.join('\n')}\n');
+      ..writeAsStringSync(content.isEmpty ? '' : '$content\n');
   }
 }

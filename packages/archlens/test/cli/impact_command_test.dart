@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:archlens/archlens.dart';
@@ -76,6 +77,29 @@ void main() {
 
     expect(out, isEmpty);
     expect(File(file).readAsStringSync(), '${feedImpact.join('\n')}\n');
+  });
+
+  test('--format md prints the Markdown report', () async {
+    repo.write('lib/features/feed/feed_service.dart', 'class FeedService {}');
+    await repo.commitAll('change feed');
+
+    await run(['--base', 'main', '--format', 'md']);
+
+    final md = out.join('\n');
+    expect(md, startsWith('<!-- archlens-impact -->'));
+    expect(md, contains('(base: `main`)'));
+    expect(md, contains('`lib/features/feed/feed_service.dart`'));
+  });
+
+  test('--format json prints the JSON report', () async {
+    repo.write('lib/features/feed/feed_service.dart', 'class FeedService {}');
+    await repo.commitAll('change feed');
+
+    await run(['--base', 'main', '--format', 'json']);
+
+    final json = jsonDecode(out.join('\n')) as Map<String, Object?>;
+    expect(json['selectedTests'], feedImpact);
+    expect(json['mergeBase'], await repo.git(['rev-parse', 'main']));
   });
 
   test('--all-threshold is applied', () async {

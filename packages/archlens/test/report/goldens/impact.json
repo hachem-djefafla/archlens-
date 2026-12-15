@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "archlensVersion": "0.1.0",
+  "base": "origin/main",
+  "mergeBase": "abc123",
+  "runAll": false,
+  "fallback": null,
+  "summary": {
+    "changedFiles": 4,
+    "affectedLibFiles": 6,
+    "selectedTests": 3,
+    "totalTests": 5
+  },
+  "changes": [
+    {
+      "path": "README.md",
+      "type": "modified"
+    },
+    {
+      "path": "lib/features/auth/data/auth_repository.dart",
+      "type": "modified"
+    },
+    {
+      "path": "lib/features/auth/domain/user.g.dart",
+      "type": "deleted"
+    },
+    {
+      "path": "lib/features/auth/new_thing.dart",
+      "type": "added"
+    }
+  ],
+  "changedNodes": [
+    "package:sample_app/features/auth/data/auth_repository.dart",
+    "package:sample_app/features/auth/domain/user.g.dart",
+    "package:sample_app/features/auth/new_thing.dart"
+  ],
+  "affected": [
+    {
+      "id": "package:sample_app/app.dart",
+      "path": "lib/app.dart",
+      "kind": "library",
+      "tags": [
+        "widget"
+      ],
+      "feature": "(root)"
+    },
+    {
+      "id": "package:sample_app/features/auth/data/auth_repository.dart",
+      "path": "lib/features/auth/data/auth_repository.dart",
+      "kind": "library",
+      "tags": [
+        "repository"
+      ],
+      "feature": "auth"
+    },
+    {
+      "id": "package:sample_app/features/auth/domain/user.dart",
+      "path": "lib/features/auth/domain/user.dart",
+      "kind": "library",
+      "tags": [
+        "model"
+      ],
+      "feature": "auth"
+    },
+    {
+      "id": "package:sample_app/features/auth/presentation/auth_cubit.dart",
+      "path": "lib/features/auth/presentation/auth_cubit.dart",
+      "kind": "library",
+      "tags": [
+        "stateController"
+      ],
+      "feature": "auth"
+    },
+    {
+      "id": "package:sample_app/features/auth/presentation/login_screen.dart",
+      "path": "lib/features/auth/presentation/login_screen.dart",
+      "kind": "library",
+      "tags": [
+        "widget"
+      ],
+      "feature": "auth"
+    },
+    {
+      "id": "package:sample_app/main.dart",
+      "path": "lib/main.dart",
+      "kind": "library",
+      "tags": [],
+      "feature": "(root)"
+    }
+  ],
+  "selectedTests": [
+    "test/features/auth/auth_cubit_test.dart",
+    "test/features/auth/auth_repository_test.dart",
+    "test/features/auth/login_screen_test.dart"
+  ]
+}
