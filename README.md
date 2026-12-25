@@ -20,8 +20,6 @@ test/features/auth/auth_repository_test.dart
 ...
 ```
 
-> **Status:** V1 (change impact and test selection) is complete.
-
 ## Install
 
 Add archlens as a dev dependency of your Flutter app:
@@ -134,27 +132,18 @@ Ready-to-copy pipelines:
 Both need the full git history (`fetch-depth: 0` / `GIT_DEPTH: 0`) so archlens
 can find the merge base. Without it archlens exits with code `3` and says so.
 
-## Limitations (V1)
+## Limitations
 
 - **Imports only.** Dependencies that bypass imports aren't seen: reflection,
   code loaded by string name, or a service locator resolving a type the test
   never imports. Usually the registering code imports the type, so the edge
-  exists anyway. V3 adds DI-aware analysis.
+  exists anyway.
 - **`integration_test/` is not analysed.** Run integration tests on their own
   schedule.
 - **Path dependencies in a monorepo** aren't followed; any change outside the
   project folder runs all tests.
 - **Barrel files widen the blast radius.** A test that imports
   `lib/core/core.dart` depends on everything that barrel exports.
-
-## Roadmap
-
-| Version | Focus |
-|---|---|
-| **V1** ✅ | Change impact and test selection (`archlens impact`) |
-| V2 | Architecture rules (`architecture.yaml`), coupling metrics, cycle detection, untested critical code |
-| V3 | Class-level and DI-aware graph, churn hotspots, visual explorer |
-| V4 | Widget composition tree and runtime rebuild telemetry |
 
 ## Development
 
