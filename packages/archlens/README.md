@@ -7,6 +7,10 @@ dependency graph. On a pull request it works out which files a change
 affects and which tests reach them, so CI runs those tests instead of the
 whole suite, and reviewers get a summary of what the change touches.
 
+![archlens selecting 4 of 9 tests for a change to the auth repository, then running all tests after a pubspec.yaml change](https://raw.githubusercontent.com/hachem-djefafla/archlens-/main/docs/demo/archlens-demo-short.gif)
+
+<sub>A real run on a demo Flutter app ([setup script](https://github.com/hachem-djefafla/archlens-/blob/main/docs/demo/setup.sh)); waits for compilation are shortened.</sub>
+
 ```text
 $ dart run archlens:impact --base origin/main
 archlens: parsed 3 of 412 files (rest from cache)

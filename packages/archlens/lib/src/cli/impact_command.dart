@@ -143,10 +143,12 @@ class ImpactCommand extends Command<int> {
     return scan;
   }
 
+  static String _count(int n, String noun) => '$n $noun${n == 1 ? '' : 's'}';
+
   void _summarize(ImpactResult r) {
     err(
-      'archlens: ${r.changes.length} changed files → '
-      '${r.affectedNodes.length} affected lib files → '
+      'archlens: ${_count(r.changes.length, 'changed file')} → '
+      '${_count(r.affectedNodes.length, 'affected lib file')} → '
       '${r.selectedTests.length} of ${r.totalTests} tests selected',
     );
     final fallback = r.fallback;

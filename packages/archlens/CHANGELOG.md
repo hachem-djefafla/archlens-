@@ -1,3 +1,13 @@
+## 0.1.3
+
+- The stderr summary uses the singular for one file ("1 changed file", not
+  "1 changed files").
+- Verified on a real Flutter app: in four scenarios (changed repository
+  signature, widget label, barrel-exported helper, pubspec.yaml) every test
+  that failed in the full suite was in the selection.
+- README: demo recording of archlens on a Flutter app; scripts to rebuild the
+  demo app and re-record it are in `docs/demo/` in the repository.
+
 ## 0.1.2
 
 - Add `example/example.dart`, which runs `archlens impact` from Dart code and

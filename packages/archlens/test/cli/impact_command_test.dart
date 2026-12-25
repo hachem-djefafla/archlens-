@@ -47,6 +47,8 @@ void main() {
     expect(code, ExitCodes.ok);
     expect(out, feedImpact);
     expect(err.join('\n'), contains('2 of 5 tests'));
+    // One file changed: the summary must use the singular.
+    expect(err.join('\n'), contains('1 changed file →'));
   });
 
   test('prints ALL and the reason when it falls back', () async {

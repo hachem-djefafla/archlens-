@@ -50,13 +50,16 @@ void main() {
     });
   }
 
-  test('the package README (shown on pub.dev) matches the repository README', () {
-    expect(
-      File('README.md').readAsStringSync(),
-      File(p.join('..', '..', 'README.md')).readAsStringSync(),
-      reason: 'Copy the root README.md to packages/archlens/README.md.',
-    );
-  });
+  test(
+    'the package README (shown on pub.dev) matches the repository README',
+    () {
+      expect(
+        File('README.md').readAsStringSync(),
+        File(p.join('..', '..', 'README.md')).readAsStringSync(),
+        reason: 'Copy the root README.md to packages/archlens/README.md.',
+      );
+    },
+  );
 
   test('README links are absolute so they work on pub.dev and GitHub', () {
     final relative = RegExp(r'\]\((?!https?://|#)([^)]+)\)')
