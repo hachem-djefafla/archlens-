@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "archlensVersion": "0.1.1",
+  "archlensVersion": "0.1.2",
   "base": "origin/main",
   "mergeBase": "abc123",
   "runAll": false,

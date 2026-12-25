@@ -1,3 +1,8 @@
+## 0.1.2
+
+- Add `example/example.dart`, which runs `archlens impact` from Dart code and
+  prints the affected test files.
+
 ## 0.1.1
 
 - Show the full documentation on pub.dev (the package README was a short
