@@ -1,3 +1,10 @@
+## 0.1.4
+
+- `.arb` files trigger a full run wherever they live. Before, only ARB files
+  under `lib/`, `assets/` or `test/` did, so a project with a custom `arb-dir`
+  in `l10n.yaml` (for example `l10n/` at the root) could skip tests after a
+  translation change.
+
 ## 0.1.3
 
 - The stderr summary uses the singular for one file ("1 changed file", not

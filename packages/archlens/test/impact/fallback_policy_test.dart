@@ -41,6 +41,9 @@ void main() {
       'lib/l10n/app_en.arb',
       'assets/logo.png',
       'test/goldens/home.png',
+      // ARB files outside lib/ (custom `arb-dir` in l10n.yaml).
+      'l10n/app_en.arb',
+      'resources/translations/intl_fr.arb',
     ]) {
       test('non-Dart file $file triggers a full run', () {
         final reason = policy.checkChanges(changeSet([file]));

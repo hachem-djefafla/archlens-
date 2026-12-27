@@ -44,7 +44,8 @@ class FallbackPolicy {
   /// Run everything when more than this share of tests is selected.
   final double allThreshold;
 
-  /// Non-Dart files under lib/, assets/ or test/ trigger a full run.
+  /// Non-Dart files under lib/, assets/ or test/, and `.arb` files anywhere,
+  /// trigger a full run.
   final bool nonDartTriggersAll;
 
   /// Changes outside the project folder trigger a full run.
@@ -121,8 +122,11 @@ class FallbackPolicy {
       (path.startsWith('test/') &&
           p.posix.basename(path) == 'flutter_test_config.dart');
 
+  /// ARB files count wherever they live: `l10n.yaml` can point `arb-dir`
+  /// anywhere in the project, and generated localizations read them.
   static bool _isRelevantNonDart(String path) =>
-      !path.endsWith('.dart') && _nonDartRoots.any(path.startsWith);
+      path.endsWith('.arb') ||
+      (!path.endsWith('.dart') && _nonDartRoots.any(path.startsWith));
 
   static String _list(List<String> items, {int max = 5}) {
     final shown = items.take(max).join(', ');
